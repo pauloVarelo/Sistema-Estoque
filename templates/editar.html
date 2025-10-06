@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Editar Produto</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="container">
+    <h1>Editar Produto</h1>
+    <a href="{{ url_for('index') }}">Voltar</a>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flash-messages">
+        {% for categoria, msg in messages %}
+          <li><strong class="{{ categoria }}">{{ msg }}</strong></li>
+        {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="post">
+      <p>Nome: <strong>{{ produto[1] }}</strong></p>
+
+      <label>Preço:</label>
+      <input type="number" step="0.01" name="preco" value="{{ produto[2] }}">
+
+      <label>Estoque:</label>
+      <input type="number" name="estoque" value="{{ produto[3] }}">
+
+      <button type="submit">Atualizar</button>
+    </form>
+  </div>
+</body>
+</html>
